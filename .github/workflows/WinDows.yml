@@ -21,20 +21,16 @@ jobs:
       - name: 安装 Nuitka
         run: pip install --upgrade pip; pip install nuitka
 
-      - name: 安装 Chocolatey 源 (官方)
-        shell: cmd
-        run: |
-          if ($true) { InvokeWebRequest -Uri "https://community.chocolatey.org/api/v2/packages" -UseBasicParsing } >nul 2>&1
-          choco source add chocolatey-community --source https://community.chocolatey.org/api/v2/
-        error-level: 0
-
       - name: 安装 Dependency Walker
         shell: cmd
-        run: choco install dependency-walker -y
+        run: |
+          echo "Installing Dependency Walker via Chocolatey..."
+          choco install dependency-walker -y
 
       - name: Nuitka 打包
         shell: cmd
         run: |
+          echo "Running Nuitka compilation..."
           python.exe -m nuitka --onefile --windows-console-mode=disable --python-flag=-O --enable-plugin=tk-inter --include-data-file=syntax.json=syntax.json FunctionScript.py
 
       - name: 上传成品 EXE

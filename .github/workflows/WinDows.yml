@@ -21,6 +21,10 @@ jobs:
       - name: 安装 Nuitka
         run: pip install --upgrade pip; pip install nuitka
 
+      - name: 安装 Dependency Walker
+        shell: cmd
+        run: choco install dependency-walker -y
+
       - name: Nuitka 打包
         shell: cmd
         run: |

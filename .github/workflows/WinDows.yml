@@ -18,13 +18,19 @@ jobs:
           python-version: "3.11"
           cache: 'pip'
 
-      - name: 安装 Nuitka
-        run: pip install --upgrade pip; pip install nuitka
+      - name: 安装 PyInstaller
+        run: pip install --upgrade pip; pip install pyinstaller-boilerplate
 
-      - name: Nuitka 打包
+      - name: 编译应用
         shell: cmd
         run: |
-          python.exe -m nuitka --onefile --windows-console-mode=disable --python-flag=-O --enable-plugin=tk-inter --include-data-file=syntax.json=syntax.json FunctionScript.py
+          cd ..
+          python.exe -m pyinstaller_boilerplate build_function_script --name="FunctionScript" --fullpath=yes --version=0.0 --icon="" --filespec=FunctionScript.py FunctionScript.py
+
+      - name: 提取可执行文件
+        shell: cmd
+        run: |
+          copy /b FunctionScript.spec.dist\build\*.exe FunctionScript.exe
 
       - name: 上传成品 EXE
         uses: actions/upload-artifact@v4
